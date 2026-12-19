@@ -8,13 +8,13 @@ ThreadMap 将一个 DSH 基准对话组织成可分支、可回溯的一问一�
 
 ## 在 Windows 安装
 
-刚安装 DSH Desktop 时先打开一次初始化 Profile。从应用菜单完全退出 Desktop，再在 ThreadMap 源码目录运行以下命令。
+刚安装 DSH Desktop 时先打开一次初始化 Profile。从应用菜单完全退出 Desktop，再把下面一行粘贴到 Windows PowerShell。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\threadmap-desktop.ps1 Install
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/MrmoLabs/dsh-threadmap/main/scripts/threadmap-desktop.ps1'))) Install
 ```
 
-将末尾的 `Install` 改成 `Upgrade` 或 `Uninstall` 即可升级或卸载。脚本会自动识别 Desktop 版本、校验对应的 ZIP，卸载时保留会话数据。首批公开 ZIP 可从 DSH Workbench 下载。安装后重新打开 Desktop，在会话右栏选择「开始 → ThreadMap → 为当前对话启用」。 [公开 Windows 安装包](DESKTOP.md#手动安装-zip--install-the-zip-manually)
+将末尾的 `Install` 改成 `Upgrade` 或 `Uninstall` 即可升级或卸载。脚本会自动识别 Desktop 版本、校验对应的 ZIP，卸载时保留会话数据。rc.4 安装包在本仓库发布。同一条命令仍可安装 rc.2 和 rc.3 的 Workbench 旧版发布包。安装后重新打开 Desktop，在会话右栏选择「开始 → ThreadMap → 为当前对话启用」。 [公开 Windows 安装包](DESKTOP.md#手动安装-zip--install-the-zip-manually)
 
 ## DSH 兼容性
 

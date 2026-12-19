@@ -8,13 +8,13 @@ ThreadMap organizes one DSH base conversation as a branchable, navigable tree wi
 
 ## Install on Windows
 
-Open a new DSH Desktop installation once to initialize its profile. Fully quit Desktop before running a command from this checkout.
+Open a new DSH Desktop installation once to initialize its profile. Fully quit Desktop before pasting this command into Windows PowerShell.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\threadmap-desktop.ps1 Install
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/MrmoLabs/dsh-threadmap/main/scripts/threadmap-desktop.ps1'))) Install
 ```
 
-Use `Upgrade` or `Uninstall` in place of `Install`. The script detects the Desktop version, verifies the matching ZIP, and keeps conversation data during removal. The first public ZIPs are available from DSH Workbench. Reopen Desktop and choose **Guide → ThreadMap → Enable for this conversation**. [Published Windows ZIPs](DESKTOP.md#手动安装-zip--install-the-zip-manually)
+Use `Upgrade` or `Uninstall` in place of `Install`. The script detects the Desktop version, verifies the matching ZIP, and keeps conversation data during removal. The rc.4 ZIP is published here. The same command still supports rc.2 and rc.3 through the earlier Workbench releases. Reopen Desktop and choose **Guide → ThreadMap → Enable for this conversation**. [Published Windows ZIPs](DESKTOP.md#手动安装-zip--install-the-zip-manually)
 
 ## DSH compatibility
 
