@@ -3,6 +3,14 @@
   "version": "0.1.0-alpha.2",
   "description": "Branch, explore, and navigate DSH conversations as an immutable question-and-answer tree.",
   "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrmoLabs/dsh-threadmap.git"
+  },
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "exports": {
@@ -84,10 +92,12 @@
     "LICENSE"
   ],
   "scripts": {
-    "typecheck": "node ..\\..\\scripts\\generate-typert.mjs && ..\\..\\.reference\\deepseek-harness\\node_modules\\.bin\\tsc.cmd -b tsconfig.host.json tsconfig.client.json --pretty false",
-    "test": "..\\..\\.reference\\deepseek-harness\\node_modules\\.bin\\vitest.cmd run tests",
+    "typecheck": "node scripts/generate-typert.mjs && tsc -b tsconfig.host.json tsconfig.client.json --pretty false",
+    "test": "vitest run tests",
     "build": "npm run typecheck && npm run bundle",
-    "bundle": "node ..\\..\\scripts\\generate-typert.mjs && ..\\..\\.reference\\deepseek-harness\\node_modules\\.bin\\tsdown.cmd",
+    "bundle": "tsdown",
+    "check": "npm run build && npm test",
+    "threadmap:desktop:build": "node scripts/build-dsh-desktop-threadmap.mjs",
     "clean": "rimraf lib"
   },
   "keywords": [

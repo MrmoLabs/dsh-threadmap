@@ -2,9 +2,25 @@
 
 ThreadMap 将一个 DSH 基准对话组织成可分支、可回溯的一问一答树。
 
+[English](README.md) · [Windows 安装与兼容性](DESKTOP.md) · [开发与构建](BUILD.md)
+
+![DSH Desktop 中的 ThreadMap，左栏显示根会话，中间显示当前分支的问答，右栏展开四个示例节点。](docs/screenshots/threadmap-desktop.png)
+
+## 在 Windows 安装
+
+刚安装 DSH Desktop 时先打开一次初始化 Profile。从应用菜单完全退出 Desktop，再在 ThreadMap 源码目录运行以下命令。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\threadmap-desktop.ps1 Install
+```
+
+将末尾的 `Install` 改成 `Upgrade` 或 `Uninstall` 即可升级或卸载。脚本会自动识别 Desktop 版本、校验对应的 ZIP，卸载时保留会话数据。首批公开 ZIP 可从 DSH Workbench 下载。安装后重新打开 Desktop，在会话右栏选择「开始 → ThreadMap → 为当前对话启用」。 [公开 Windows 安装包](DESKTOP.md#手动安装-zip--install-the-zip-manually)
+
+## DSH 兼容性
+
 当前支持 DSH `0.1.5-rc.1`、`0.1.6-alpha.1`、`0.1.6-alpha.2`、`0.1.7-alpha.2`、`0.2.3-alpha.4`，以及 Desktop `0.2.2-rc.5` 和 `0.3.0-rc.1` 至 `0.3.0-rc.4`。构建 DSH 时应用对应版本的扩展点补丁。ThreadMap 的数据、界面和交互逻辑都在插件中。
 
-详见 [Windows Desktop 独立安装包的构建和安装说明](DESKTOP.md)。
+补丁为原生输入框增加发送目标选择，并让左栏在切换分支时继续高亮根会话。Windows ZIP 通过 Desktop Profile 加载这两个适配模块。 [补丁说明](PATCH_NOTES.md)
 
 ## 当前能力
 
@@ -25,11 +41,12 @@ ThreadMap 将一个 DSH 基准对话组织成可分支、可回溯的一问一�
 在 DSH 标签 `dsh-v0.2.3-alpha.4` 的源码根目录执行，使用 Node.js `^24.22.3 || >=26.13.1`。
 
 ```powershell
-git apply --check D:/Projects/dsh-threadmap/patches/dsh-0.2.3-alpha.4-threadmap-hooks.patch
-git apply D:/Projects/dsh-threadmap/patches/dsh-0.2.3-alpha.4-threadmap-hooks.patch
+$threadmap = 'D:/Projects/dsh-threadmap-standalone'
+git apply --check "$threadmap/patches/dsh-0.2.3-alpha.4-threadmap-hooks.patch"
+git apply "$threadmap/patches/dsh-0.2.3-alpha.4-threadmap-hooks.patch"
 pnpm install --frozen-lockfile
 pnpm run build
-pnpm run dsh plugin --profile web add link:D:/Projects/dsh-threadmap/packages/dsh-threadmap
+pnpm run dsh plugin --profile web add "link:$threadmap"
 pnpm run dsh --profile web --no-open
 ```
 

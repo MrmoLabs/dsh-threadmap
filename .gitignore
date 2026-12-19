@@ -1,0 +1,9 @@
+.reference/
+.runtime/
+.work/
+.pnpm-store/
+node_modules/
+lib/**/*.map
+lib/*.tsbuildinfo
+coverage/
+*.log

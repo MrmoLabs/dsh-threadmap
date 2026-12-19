@@ -1,4 +1,4 @@
-import { defineConfig } from '../../.reference/deepseek-harness/node_modules/tsdown/dist/index.mjs'
+import { defineConfig } from 'tsdown'
 
 const PACKAGE_ID = 'dsh-threadmap'
 const nodeExternal = /^(?:@deepseek-ai\/|react(?:\/|$)|zod(?:\/|$))/
@@ -11,6 +11,7 @@ export default defineConfig([
     outDir: 'lib',
     format: ['esm'],
     platform: 'node',
+    tsconfig: 'tsconfig.host.json',
     target: 'es2024',
     fixedExtension: false,
     clean: false,
@@ -23,6 +24,7 @@ export default defineConfig([
     outDir: 'lib',
     format: 'cjs',
     platform: 'browser',
+    tsconfig: 'tsconfig.client.json',
     target: 'es2024',
     fixedExtension: false,
     clean: false,

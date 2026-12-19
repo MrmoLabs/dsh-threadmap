@@ -2,9 +2,9 @@
 
 ## 安装 / Install
 
-中英文 README 提供安装、升级和卸载的一行 PowerShell 命令。脚本会自动查找 Desktop。如果发现多个安装，可加 `-DesktopExe 'D:\Program\DSHDesktop\DeepSeek Harness.exe'`。使用独立 Profile 时可加 `-DshHome 'D:\DSH-ThreadMap-Test'`。 [一行 PowerShell](https://github.com/MrmoLabs/dsh-workbench/blob/main/README.zh-CN.md#一行-powershell)
+中英文 README 提供安装、升级和卸载的 PowerShell 命令。脚本会自动查找 Desktop。如果发现多个安装，可加 `-DesktopExe 'D:\Program\DSHDesktop\DeepSeek Harness.exe'`。使用独立 Profile 时可加 `-DshHome 'D:\DSH-ThreadMap-Test'`。 [Windows 安装](README.zh.md#在-windows-安装)
 
-The README has one-line commands for installation, upgrades, and removal. Use `-DesktopExe` to choose a specific installation and `-DshHome` to choose an isolated profile. [One-line PowerShell setup](https://github.com/MrmoLabs/dsh-workbench/blob/main/README.md#one-line-powershell-setup)
+The README has PowerShell commands for installation, upgrades, and removal. Use `-DesktopExe` to choose a specific installation and `-DshHome` to choose an isolated profile. [Windows setup](README.md#install-on-windows)
 
 有与本机 Desktop 匹配的本地构建 ZIP 时，把 ZIP 和同名 `.zip.sha256` 放在同一文件夹，然后从仓库运行以下命令。升级时把 `Install` 改成 `Upgrade`。
 
@@ -65,9 +65,9 @@ The installer checks the installed version and both stock client modules, backs 
 
 ## 构建 / Build
 
-在 `dsh-workbench` 源码目录运行下面的命令。先按仓库开发说明准备 ThreadMap 的 `.reference/deepseek-harness` 工具链和插件依赖。`--dsh-source` 指向与 Desktop 匹配的 DSH 源码，精确提交见下表。在该源码目录执行 `pnpm install --frozen-lockfile`，准备客户端编译工具和 Lexical 等编辑器依赖。也可以用 `--build-deps` 指定已准备好的 `node_modules` 目录。
+在 ThreadMap 源码目录运行下面的命令。先准备插件依赖和 Typert 工具链。`--dsh-source` 指向与 Desktop 匹配的 DSH 源码，精确提交见下表。在该源码目录执行 `pnpm install --frozen-lockfile`，准备客户端编译工具和 Lexical 等编辑器依赖。也可以用 `--build-deps` 指定已准备好的 `node_modules` 目录。 [开发说明](BUILD.md)
 
-Run the following command from the `dsh-workbench` checkout. Prepare the ThreadMap `.reference/deepseek-harness` development toolchain and plugin dependencies as described in the repository's development instructions. Point `--dsh-source` to the DSH source matching the Desktop version in the table below. Run `pnpm install --frozen-lockfile` in that checkout to install the build tools and editor dependencies, or pass a prepared `node_modules` directory via `--build-deps`.
+Run this command from the ThreadMap checkout after preparing the plugin dependencies and Typert toolchain. Point `--dsh-source` to the DSH source matching the Desktop version below. Run `pnpm install --frozen-lockfile` in that checkout to install the build tools and editor dependencies, or pass a prepared `node_modules` directory via `--build-deps`. [Development guide](BUILD.md)
 
 | Desktop | DSH source commit |
 | --- | --- |
@@ -83,6 +83,6 @@ npm.cmd run threadmap:desktop:build -- --desktop-exe 'D:\Program\DSHDesktop\Deep
 
 The default output directory is `.runtime/threadmap-desktop-release/`. The ZIP name includes the ThreadMap and DSH Desktop versions, and the build writes an accompanying `.sha256` file. Use `--output-dir` to choose a different directory.
 
-GitHub Actions 中的 [ThreadMap Desktop 工作流](https://github.com/MrmoLabs/dsh-workbench/actions/workflows/threadmap-desktop.yml) 从固定版本构建 ZIP，并验证在全新 Desktop Profile 中安装和卸载。
+ThreadMap Desktop 工作流从固定版本构建 ZIP，并验证在全新 Desktop Profile 中的安装和卸载。 [Windows workflow](.github/workflows/threadmap-desktop.yml)
 
-The [ThreadMap Desktop workflow](https://github.com/MrmoLabs/dsh-workbench/actions/workflows/threadmap-desktop.yml) builds the ZIP from pinned inputs and checks installation and removal in a fresh Desktop profile.
+The ThreadMap Desktop workflow builds the ZIP from pinned inputs and checks installation and removal in a fresh Desktop profile. [Windows workflow](.github/workflows/threadmap-desktop.yml)

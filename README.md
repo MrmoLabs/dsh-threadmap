@@ -2,9 +2,25 @@
 
 ThreadMap organizes one DSH base conversation as a branchable, navigable tree with one question-and-answer turn per node.
 
+[简体中文](README.zh.md) · [Windows installation and compatibility](DESKTOP.md) · [Development](BUILD.md)
+
+![ThreadMap in DSH Desktop with the root session on the left, the selected branch in the center, and four example nodes on the right.](docs/screenshots/threadmap-desktop.png)
+
+## Install on Windows
+
+Open a new DSH Desktop installation once to initialize its profile. Fully quit Desktop before running a command from this checkout.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\threadmap-desktop.ps1 Install
+```
+
+Use `Upgrade` or `Uninstall` in place of `Install`. The script detects the Desktop version, verifies the matching ZIP, and keeps conversation data during removal. The first public ZIPs are available from DSH Workbench. Reopen Desktop and choose **Guide → ThreadMap → Enable for this conversation**. [Published Windows ZIPs](DESKTOP.md#手动安装-zip--install-the-zip-manually)
+
+## DSH compatibility
+
 The supported DSH versions are `0.1.5-rc.1`, `0.1.6-alpha.1`, `0.1.6-alpha.2`, `0.1.7-alpha.2`, and `0.2.3-alpha.4`, plus Desktop `0.2.2-rc.5` and `0.3.0-rc.1` through `0.3.0-rc.4`. Apply the matching extension-point patch when building DSH. All ThreadMap data, UI, and interaction logic lives in the plugin.
 
-[Build and install the standalone Windows Desktop ZIP](DESKTOP.md).
+The patches let ThreadMap route a native composer submission to a child session and keep the root session selected in the workspace list. The Windows ZIP registers these two patched client modules in the Desktop profile. [Patch details](PATCH_NOTES.md)
 
 ## Current capabilities
 
