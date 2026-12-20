@@ -93,7 +93,7 @@
   ],
   "scripts": {
     "typecheck": "node scripts/generate-typert.mjs && tsc -b tsconfig.host.json tsconfig.client.json --pretty false",
-    "test": "vitest run tests",
+    "test": "vitest run --dir tests",
     "build": "npm run typecheck && npm run bundle",
     "bundle": "tsdown",
     "check": "npm run build && npm test",
