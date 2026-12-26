@@ -9,8 +9,11 @@ export declare const zh: {
     readonly 'guide.description': "从当前对话建立可分支、可回溯的一问一答树";
     readonly 'root.label': "基准对话";
     readonly 'current.label': "当前节点";
+    readonly 'current.locate': "定位当前";
+    readonly 'path.label': "当前路径";
+    readonly 'context.label': "图谱说明";
     readonly 'current.announcement': "当前节点：{question}";
-    readonly 'summary.position': "{count} 个节点 · 当前第 {depth} 层";
+    readonly 'summary.position': "{count} 个节点 · 第 {depth} 层";
     readonly 'view.label': "图谱布局";
     readonly 'view.focus': "聚焦路径";
     readonly 'view.tree': "完整画布";

@@ -76,8 +76,29 @@ describe('ThreadMap client projection', () => {
     expect(b.y).toBe(a.y)
     expect(b.x).toBeGreaterThan(a.x)
     expect(root.x).toBe((a.x + b.x) / 2)
-    expect(layout.width).toBeGreaterThanOrEqual(520)
-    expect(layout.height).toBeGreaterThanOrEqual(420)
+    expect(layout.width - (b.x + b.width)).toBe(a.x)
+    const leaf = layout.nodes.find(node => node.sessionId === sid('a1'))!
+    expect(layout.height - (leaf.y + leaf.height)).toBe(root.y)
+  })
+
+  it('aligns the focused path while keeping sibling branches in separate lanes', () => {
+    const nodes = flattenThreadMap(snapshot())
+    const path = new Set(getThreadMapPath(snapshot(), sid('b')))
+    const layout = layoutThreadMapCanvas(nodes, false, path)
+    const [root, a, a1, b] = layout.nodes
+    expect(root!.x).toBe(b!.x)
+    expect(a!.x + a!.width).toBeLessThan(b!.x)
+    expect(a1!.x).toBe(a!.x)
+    expect(layout.width).toBe(layoutThreadMapCanvas(nodes).width)
+  })
+
+  it('leaves symmetric margins around a single chain at both densities', () => {
+    const chain = flattenThreadMap(snapshot()).filter(node => node.sessionId !== sid('b'))
+    for (const compact of [false, true]) {
+      const layout = layoutThreadMapCanvas(chain, compact)
+      for (const node of layout.nodes) expect(node.x * 2 + node.width).toBe(layout.width)
+      expect(layout.width).toBeLessThan(280)
+    }
   })
 
   it('uses denser geometry for the compact canvas', () => {

@@ -1,37 +1,11 @@
 import type { CSSProperties } from 'react'
 
 export const styles = {
-  root: { position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, color: 'var(--dsw-alias-label-primary, var(--color-text, inherit))' },
-  header: { position: 'relative', zIndex: 3, display: 'flex', flexDirection: 'column', gap: 9, padding: '10px 12px', borderBottom: '0.5px solid var(--dsw-alias-border-l4, color-mix(in srgb, currentColor 18%, transparent))', background: 'var(--dsw-alias-bg-base, Canvas)' },
-  headerSummary: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 28 },
-  headerTitle: { fontSize: 14, fontWeight: 650, lineHeight: 1.4 },
-  headerMeta: { padding: '2px 7px', color: 'var(--dsw-alias-label-caption, currentColor)', fontSize: 12, lineHeight: 1.5, textAlign: 'center', whiteSpace: 'nowrap', background: 'var(--dsw-alias-bg-layer-1, color-mix(in srgb, currentColor 6%, transparent))', borderRadius: 10 },
-  viewSwitch: { display: 'flex', alignItems: 'center', gap: 3, padding: 3, background: 'var(--dsw-alias-bg-layer-1, color-mix(in srgb, currentColor 6%, transparent))', borderRadius: 9 },
-  viewButton: { flex: '1 1 0', minWidth: 0, minHeight: 30, padding: '4px 7px', overflow: 'hidden', color: 'var(--dsw-alias-label-secondary, inherit)', font: 'inherit', fontSize: 12, lineHeight: 1.4, whiteSpace: 'nowrap', textOverflow: 'ellipsis', background: 'transparent', border: 0, borderRadius: 7, cursor: 'pointer' },
-  activeViewButton: { color: 'var(--dsw-alias-label-primary, inherit)', background: 'var(--dsw-alias-bg-layer-2, color-mix(in srgb, currentColor 9%, transparent))' },
-  zoomSwitch: { display: 'grid', gridTemplateColumns: '36px minmax(58px, 1fr) 36px', alignItems: 'center', alignSelf: 'flex-end', overflow: 'hidden', border: '0.5px solid var(--dsw-alias-border-l4, color-mix(in srgb, currentColor 18%, transparent))', borderRadius: 9 },
-  zoomButton: { minHeight: 30, padding: 0, color: 'var(--dsw-alias-label-secondary, inherit)', font: 'inherit', fontSize: 16, background: 'var(--dsw-alias-bg-layer-1, transparent)', border: 0, cursor: 'pointer' },
-  zoomValue: { minHeight: 30, padding: '0 8px', color: 'var(--dsw-alias-label-primary, inherit)', font: 'inherit', fontSize: 11, fontVariantNumeric: 'tabular-nums', background: 'transparent', border: 0, borderLeft: '0.5px solid var(--dsw-alias-border-l4, color-mix(in srgb, currentColor 18%, transparent))', borderRight: '0.5px solid var(--dsw-alias-border-l4, color-mix(in srgb, currentColor 18%, transparent))', cursor: 'pointer' },
-  contextNotice: { padding: '7px 9px', color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 11, lineHeight: 1.45, background: 'color-mix(in srgb, var(--dsw-alias-brand-primary, currentColor) 8%, transparent)', border: '0.5px solid color-mix(in srgb, var(--dsw-alias-brand-primary, currentColor) 24%, transparent)', borderRadius: 8 },
-  body: { position: 'relative', flex: '1 1 auto', minHeight: 0, overflow: 'auto', overscrollBehavior: 'contain', backgroundColor: 'var(--dsw-alias-bg-layer-1, color-mix(in srgb, Canvas 96%, currentColor))' },
-  canvas: { position: 'relative', boxSizing: 'border-box', transformOrigin: 'top left', cursor: 'grab', backgroundImage: 'radial-gradient(circle, color-mix(in srgb, currentColor 16%, transparent) 1px, transparent 1.25px)', backgroundPosition: '0 0', backgroundSize: '20px 20px' },
   canvasSvg: { position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' },
   edge: { fill: 'none', stroke: 'var(--dsw-alias-border-l3, color-mix(in srgb, currentColor 30%, transparent))', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke' },
   activeEdge: { stroke: 'var(--dsw-alias-brand-primary, currentColor)', strokeWidth: 2.5 },
   nodeShell: { position: 'absolute', boxSizing: 'border-box' },
-  node: { position: 'relative', display: 'flex', alignItems: 'center', boxSizing: 'border-box', width: '100%', height: '100%', minHeight: 44, overflow: 'hidden', color: 'inherit', textAlign: 'left', background: 'var(--dsw-alias-bg-base, Canvas)', border: '1px solid var(--dsw-alias-border-l3, color-mix(in srgb, currentColor 26%, transparent))', borderRadius: 22, padding: '10px 14px 10px 16px', cursor: 'pointer', boxShadow: '0 3px 12px color-mix(in srgb, currentColor 8%, transparent)' },
-  nodeWithAction: { paddingBottom: 15 },
-  compactNode: { borderRadius: 18, padding: '7px 11px 7px 13px' },
-  nodeText: { display: '-webkit-box', overflow: 'hidden', fontSize: 12, fontWeight: 500, lineHeight: 1.35, whiteSpace: 'normal', overflowWrap: 'anywhere', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3 },
-  compactNodeText: { fontSize: 11, WebkitLineClamp: 2 },
-  replyPreview: { position: 'absolute', zIndex: 4, boxSizing: 'border-box', padding: '9px 11px', borderRadius: 9, border: '1px solid var(--dsw-alias-border-l3, color-mix(in srgb, currentColor 26%, transparent))', color: 'var(--dsw-alias-label-primary, CanvasText)', background: 'var(--dsw-alias-bg-base, Canvas)', boxShadow: '0 4px 16px color-mix(in srgb, currentColor 12%, transparent)', fontSize: 12, lineHeight: 1.45, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', pointerEvents: 'none' },
-  pathNode: { borderColor: 'color-mix(in srgb, var(--dsw-alias-brand-primary, currentColor) 58%, var(--dsw-alias-border-l3, transparent))' },
-  offPathNode: { opacity: 0.48, filter: 'saturate(0.72)' },
-  currentNode: { color: 'var(--dsw-alias-label-primary, inherit)', background: 'color-mix(in srgb, var(--dsw-alias-brand-primary, currentColor) 12%, var(--dsw-alias-bg-base, Canvas))', borderColor: 'var(--dsw-alias-brand-primary, currentColor)', boxShadow: '0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary, currentColor) 16%, transparent), 0 5px 16px color-mix(in srgb, currentColor 12%, transparent)' },
-  rootNode: { borderStyle: 'dashed' },
-  depthBadge: { position: 'absolute', top: -8, left: 16, zIndex: 2, minWidth: 24, padding: '1px 6px', color: 'var(--dsw-alias-label-caption, inherit)', fontSize: 9, fontWeight: 700, lineHeight: '15px', textAlign: 'center', background: 'var(--dsw-alias-bg-base, Canvas)', border: '1px solid var(--dsw-alias-border-l3, color-mix(in srgb, currentColor 26%, transparent))', borderRadius: 9, pointerEvents: 'none' },
-  branchButton: { position: 'absolute', left: '50%', bottom: -17, zIndex: 3, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, marginLeft: -17, padding: 0, color: 'var(--dsw-alias-label-secondary, inherit)', font: 'inherit', fontSize: 17, lineHeight: 1, background: 'var(--dsw-alias-bg-base, Canvas)', border: '1px solid var(--dsw-alias-border-l3, color-mix(in srgb, currentColor 26%, transparent))', borderRadius: '50%', cursor: 'pointer', boxShadow: '0 2px 8px color-mix(in srgb, currentColor 9%, transparent)' },
-  compactBranchButton: { width: 30, height: 30, bottom: -15, marginLeft: -15 },
+  replyPreview: { position: 'absolute', zIndex: 4, boxSizing: 'border-box', padding: '9px 11px', borderRadius: 9, border: '1px solid var(--dsw-alias-border-l3, color-mix(in srgb, currentColor 26%, transparent))', color: 'var(--dsw-alias-label-primary, CanvasText)', background: 'var(--dsw-alias-bg-base, Canvas)', boxShadow: '0 4px 16px color-mix(in srgb, currentColor 12%, transparent)', fontSize: 12, lineHeight: '18px', display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', pointerEvents: 'none' },
   branchActions: { display: 'flex', flexWrap: 'wrap', gap: 6 },
   branchPanel: { display: 'grid', gap: 7, padding: '8px 10px', fontSize: 12, lineHeight: 1.45, background: 'var(--dsw-alias-bg-layer-1, color-mix(in srgb, currentColor 6%, transparent))', borderRadius: 8 },
   branchQuestion: { display: 'block', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
@@ -42,3 +16,258 @@ export const styles = {
   button: { minHeight: 36, border: '0.5px solid var(--dsw-alias-border-l2, currentColor)', borderRadius: 9, background: 'var(--dsw-alias-bg-layer-1, transparent)', color: 'inherit', padding: '7px 10px', cursor: 'pointer' },
   visuallyHidden: { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 },
 } satisfies Record<string, CSSProperties>
+
+export const mapStyles: string = `
+.dsh-threadmap {
+  --tm-base: var(--dsw-alias-bg-base, Canvas);
+  --tm-ink: var(--dsw-alias-label-primary, CanvasText);
+  --tm-accent: var(--dsw-alias-brand-primary, #3468db);
+  --tm-inverse: var(--dsw-alias-label-primary-foreground, var(--tm-base));
+  --tm-muted: color-mix(in srgb, var(--tm-ink) 72%, var(--tm-base));
+  --tm-line: color-mix(in srgb, var(--tm-ink) 15%, transparent);
+  --tm-soft: color-mix(in srgb, var(--tm-ink) 6%, var(--tm-base));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  height: 100%;
+  min-height: 0;
+  color: var(--tm-ink);
+  background: var(--tm-base);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.dsh-threadmap button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  color: var(--tm-muted);
+  cursor: pointer;
+}
+.dsh-threadmap button:disabled { opacity: .45; cursor: default; }
+.dsh-threadmap button:focus-visible { outline: 2px solid var(--tm-accent); outline-offset: 2px; z-index: 2; }
+.dsh-threadmap :is(header,footer) button:is(:hover:enabled,[aria-expanded=true]) {
+  background: var(--tm-soft);
+  color: var(--tm-ink);
+}
+.dsh-threadmap header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: none;
+  max-height: 60%;
+  overflow: auto;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--tm-line);
+}
+.dsh-threadmap .tm-summary, .dsh-threadmap footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.dsh-threadmap .tm-summary strong { font-size: 15px; font-weight: 650; }
+.dsh-threadmap .tm-meta { color: var(--tm-muted); font-size: 12px; margin-top: 2px; }
+.dsh-threadmap .tm-actions, .dsh-threadmap .tm-zoom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.dsh-threadmap .tm-actions button, .dsh-threadmap footer button { min-height: 34px; min-width: 34px; }
+.dsh-threadmap .tm-views {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--tm-soft);
+  border-radius: 9px;
+}
+.dsh-threadmap .tm-views button { flex: 1 1 0; min-width: 0; min-height: 32px; padding: 0 3px; font-size: 12px; }
+.dsh-threadmap .tm-views button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsh-threadmap .tm-views button[aria-pressed=true] {
+  color: var(--tm-accent);
+  font-weight: 600;
+  background: var(--tm-base);
+  box-shadow: 0 1px 4px #0002;
+}
+.dsh-threadmap .tm-views button[aria-pressed=false]:hover { background: var(--tm-line); }
+.dsh-threadmap footer { flex: none; padding: 5px 10px; border-top: 1px solid var(--tm-line); font-size: 12px; }
+.dsh-threadmap .tm-percent { min-width: 50px; color: var(--tm-ink); }
+.dsh-threadmap .tm-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  background-color: var(--dsw-alias-bg-layer-1, var(--tm-soft));
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--tm-ink) 12%, transparent) .8px, transparent 1px);
+  background-size: 18px 18px;
+  background-attachment: local;
+}
+.dsh-threadmap .tm-stage { min-width: 100%; min-height: 100%; overflow: clip; cursor: grab; }
+.dsh-threadmap .tm-stage:active { cursor: grabbing; }
+.dsh-threadmap .tm-canvas { position: relative; transform-origin: top left; }
+.dsh-threadmap .tm-node {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--tm-ink);
+  background: var(--tm-base);
+  border: 1px solid var(--tm-line);
+  border-radius: 11px;
+  box-shadow: 0 2px 4px #0000000a;
+}
+.dsh-threadmap .tm-level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tm-muted);
+}
+.dsh-threadmap .tm-level span { margin-left: auto; }
+.dsh-threadmap .tm-question {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.dsh-threadmap .tm-node[data-muted=true] { color: var(--tm-muted); box-shadow: none; }
+.dsh-threadmap .tm-node[data-path=true] { border-color: color-mix(in srgb, var(--tm-accent) 55%, var(--tm-base)); }
+.dsh-threadmap .tm-node[data-path=true] .tm-level { color: var(--tm-accent); }
+.dsh-threadmap .tm-node[data-path=true] .tm-level::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dsh-threadmap .tm-node[aria-current=step] {
+  color: var(--tm-inverse);
+  background: var(--tm-accent);
+  border-color: var(--tm-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tm-accent) 16%, transparent);
+}
+.dsh-threadmap .tm-node[aria-current=step] .tm-level { color: inherit; }
+.dsh-threadmap .tm-node:hover { border-color: var(--tm-accent); box-shadow: 0 2px 10px #0002; }
+.dsh-threadmap [data-compact=true] .tm-node {
+  flex-direction: row;
+  align-items: center;
+  padding: 6px 8px;
+  gap: 8px;
+  border-radius: 8px;
+}
+.dsh-threadmap [data-compact=true] .tm-level { flex-direction: column; gap: 1px; }
+.dsh-threadmap [data-compact=true] .tm-question { flex: 1; font-size: 12px; line-height: 16px; }
+.dsh-threadmap .tm-collapse {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.dsh-threadmap .tm-collapse span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--tm-line);
+  background: var(--tm-base);
+  box-shadow: 0 1px 3px #0001;
+}
+.dsh-threadmap .tm-collapse:hover span, .dsh-threadmap .tm-collapse[aria-expanded=false] span {
+  color: var(--tm-inverse);
+  background: var(--tm-accent);
+}
+@container (max-width: 345px) {
+  .dsh-threadmap .tm-views svg { display: none; }
+  .dsh-threadmap .tm-views button { padding: 0; }
+  .dsh-threadmap .tm-views button span { white-space: normal; }
+}
+@container (max-width: 285px) {
+  .dsh-threadmap header { padding-inline: 8px; }
+  .dsh-threadmap .tm-actions button { min-width: 29px; padding-inline: 5px; }
+}
+@media (pointer: coarse) {
+  .dsh-threadmap :is(header,footer) button { min-width: 40px !important; min-height: 40px !important; }
+}
+
+/* Only the current bubble and its incoming edge move while the map is idle. */
+@keyframes tm-breathe {
+  0%, 24%, 100% { opacity: 0; transform: scale(1); }
+  32% { opacity: .42; transform: scale(1.015, 1.04); }
+  72% { opacity: 0; transform: scale(1.1, 1.22); }
+}
+@keyframes tm-flow {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  5%, 25% { opacity: 1; }
+  30%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes tm-preview {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+.dsh-threadmap .tm-flow { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .dsh-threadmap .tm-node {
+    transition: transform 180ms cubic-bezier(.2,.85,.35,1.45), box-shadow 160ms, border-color 160ms;
+  }
+  .dsh-threadmap .tm-active-shell::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 2px solid var(--tm-accent);
+    border-radius: 14px;
+    pointer-events: none;
+    animation: tm-breathe 3.6s ease-out infinite;
+  }
+  .dsh-threadmap [data-compact=true] .tm-active-shell::before { border-radius: 11px; }
+  .dsh-threadmap .tm-flow {
+    display: inline;
+    fill: none;
+    stroke: var(--tm-accent);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: .1 110;
+    animation: tm-flow 3.6s ease-in-out infinite;
+  }
+  .dsh-threadmap .tm-collapse span { transition: transform 180ms ease-out, background 160ms, color 160ms; }
+  .dsh-threadmap .tm-collapse[aria-expanded=false] span { transform: rotate(90deg); }
+  .dsh-threadmap .tm-collapse:active span { scale: .88; }
+  .dsh-threadmap [role=tooltip] { animation: tm-preview 140ms 140ms backwards; }
+  @media (hover: hover) {
+    .dsh-threadmap .tm-node:hover { transform: translateY(-1px) scale(1.035); }
+    .dsh-threadmap .tm-collapse:hover span { scale: 1.13; }
+  }
+  .dsh-threadmap .tm-node:active { transform: scale(.965); transition-duration: 75ms; }
+}
+`

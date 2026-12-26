@@ -29,13 +29,14 @@ export interface ThreadMapCanvasState {
     readonly scrollTop: number;
     readonly zoom: number;
     readonly viewportInitialized: boolean;
+    readonly viewportSessionId?: SessionId;
 }
 export declare function getThreadMapNavigationTarget(nodes: readonly ThreadMapNode[], sessionId: SessionId, direction: ThreadMapNavigationDirection): SessionId | undefined;
 export declare function filterCollapsedThreadMapNodes(nodes: readonly ThreadMapNode[], collapsed: ReadonlySet<SessionId>): readonly ThreadMapNode[];
 export declare function getThreadMapPath(snapshot: ThreadMapSnapshot, sessionId: SessionId): readonly SessionId[];
 export declare function flattenThreadMap(snapshot: ThreadMapSnapshot): readonly ThreadMapNode[];
-/** Lay a pre-order ThreadMap out as a top-to-bottom bubble tree. */
-export declare function layoutThreadMapCanvas(nodes: readonly ThreadMapNode[], compact?: boolean): ThreadMapCanvasLayout;
+/** Place each subtree in its own lanes, optionally aligning the selected path. */
+export declare function layoutThreadMapCanvas(nodes: readonly ThreadMapNode[], compact?: boolean, focusPath?: ReadonlySet<SessionId>): ThreadMapCanvasLayout;
 export declare class ThreadMapClientModel {
     private readonly rootsBySession;
     private readonly populatedRoots;

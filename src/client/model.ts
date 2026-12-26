@@ -51,6 +51,7 @@ export interface ThreadMapCanvasState {
   readonly scrollTop: number
   readonly zoom: number
   readonly viewportInitialized: boolean
+  readonly viewportSessionId?: SessionId
 }
 
 export function getThreadMapNavigationTarget(
@@ -122,17 +123,18 @@ export function flattenThreadMap(snapshot: ThreadMapSnapshot): readonly ThreadMa
   return nodes
 }
 
-/** Lay a pre-order ThreadMap out as a top-to-bottom bubble tree. */
+/** Place each subtree in its own lanes, optionally aligning the selected path. */
 export function layoutThreadMapCanvas(
   nodes: readonly ThreadMapNode[],
   compact = false,
+  focusPath?: ReadonlySet<SessionId>,
 ): ThreadMapCanvasLayout {
-  if (nodes.length === 0) return { nodes: [], width: 520, height: 320 }
-  const nodeWidth = compact ? 142 : 178
-  const nodeHeight = compact ? 50 : 66
-  const levelGap = compact ? 42 : 66
-  const laneGap = compact ? 18 : 30
-  const padding = compact ? 24 : 34
+  if (nodes.length === 0) return { nodes: [], width: 0, height: 0 }
+  const nodeWidth = compact ? 146 : 186
+  const nodeHeight = compact ? 54 : 78
+  const levelGap = compact ? 32 : 40
+  const laneGap = compact ? 14 : 22
+  const padding = compact ? 20 : 24
   const byId = new Map(nodes.map(node => [node.sessionId, node]))
   const children = new Map<SessionId, ThreadMapNode[]>()
   for (const node of nodes) {
@@ -146,9 +148,10 @@ export function layoutThreadMapCanvas(
   const placed = new Map<SessionId, ThreadMapCanvasNode>()
   const place = (node: ThreadMapNode): ThreadMapCanvasNode => {
     const childNodes = (children.get(node.sessionId) ?? []).map(place)
+    const focusedChild = focusPath && childNodes.find(child => focusPath.has(child.sessionId))
     const x = childNodes.length === 0
       ? padding + nextLane++ * (nodeWidth + laneGap)
-      : (childNodes[0]!.x + childNodes.at(-1)!.x) / 2
+      : focusedChild?.x ?? (childNodes[0]!.x + childNodes.at(-1)!.x) / 2
     const result = {
       ...node,
       x,
@@ -166,8 +169,8 @@ export function layoutThreadMapCanvas(
   const result = nodes.map(node => placed.get(node.sessionId)!).filter(Boolean)
   return {
     nodes: result,
-    width: Math.max(520, ...result.map(node => node.x + node.width + padding)),
-    height: Math.max(420, ...result.map(node => node.y + node.height + padding)),
+    width: nextLane * (nodeWidth + laneGap) - laneGap + 2 * padding,
+    height: result.reduce((bottom, node) => Math.max(bottom, node.y + node.height + padding), 0),
   }
 }
 

@@ -321,11 +321,12 @@ html[${EXPORT_RENDER_MODE_ATTRIBUTE}] [data-chat-flow-kind="assistant-step"] :wh
   )), 'thread-map: title')
 
   function ExportBranchAction({
-    sessionId, seq, unavailable, t: translate,
+    sessionId, seq, unavailable, t: translate, children,
   }: {
     sessionId: SessionId
     seq?: number
     unavailable: boolean
+    children?: React.ReactNode
     t: (key: 'export' | 'exporting' | 'export.failed') => string
   }): React.ReactNode {
     const [state, setState] = React.useState<'idle' | 'exporting' | 'failed'>('idle')
@@ -368,10 +369,10 @@ html[${EXPORT_RENDER_MODE_ATTRIBUTE}] [data-chat-flow-kind="assistant-step"] :wh
       'aria-label': label,
       'aria-live': 'polite',
       onClick: () => { void onExport() },
-    }, label)
+    }, state === 'idle' ? children ?? label : label)
   }
 
-  function ExportFromPane({ sessionId }: { sessionId: SessionId }): React.ReactNode {
+  function ExportFromPane({ sessionId, children }: { sessionId: SessionId; children?: React.ReactNode }): React.ReactNode {
     const session = sessions.binding(sessionId)?.session
     const canExport = React.useSyncExternalStore(
       listener => session?.subscribe(listener) ?? (() => {}),
@@ -380,7 +381,7 @@ html[${EXPORT_RENDER_MODE_ATTRIBUTE}] [data-chat-flow-kind="assistant-step"] :wh
         return state !== undefined && !state.blank && !state.running
       },
     )
-    return React.createElement(ExportBranchAction, { sessionId, unavailable: !canExport, t })
+    return React.createElement(ExportBranchAction, { sessionId, unavailable: !canExport, t }, children)
   }
 
   if (!usesModernHost) {

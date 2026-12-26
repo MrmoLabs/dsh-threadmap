@@ -28,8 +28,8 @@ The patches let ThreadMap route a native composer submission to a child session 
 - Creates an independent child Session for each question and inherits the ancestor conversation.
 - On patched Desktop `0.2.2-rc.5` and `0.3.0-rc.1` through `0.3.0-rc.5`, select text in a completed historical answer and click “Quote and branch”. Send from the native composer to fork through the selected answer's turn. Remove the quote card to restore the default branch point.
 - Shows only the user's original question on each graph node.
-- Draws depth from top to bottom on a large, scrollable canvas, with sibling branches spreading horizontally as bubble nodes connected by curves.
-- Provides focused-path, full-canvas, and compact-canvas layouts, remembers the last choice, and supports drag-to-pan on empty canvas space.
+- Focus aligns the current node and its ancestors in one column. Tree centers parents above their branches. Compact fits more nodes on screen. ThreadMap remembers the selected layout.
+- Drag empty space to pan. Click “Locate current” to return to the active node or click the zoom percentage to reset to 100%.
 - Supports arrow-key navigation, current-path highlighting, and collapsing inactive branches.
 - Opens the complete ancestor conversation in the center when a node is selected.
 - Keeps only the base conversation visible in the left conversation list.

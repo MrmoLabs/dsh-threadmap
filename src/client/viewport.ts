@@ -26,8 +26,8 @@ interface CanvasRow {
   edgeBottom: number
 }
 
-// Account for the badge, collapse button, and shadow around a node's box.
-const nodeMargin = 18
+// Include the collapse button and shadow around a node's box.
+const nodeMargin = 20
 const edgeMargin = 2
 
 export function indexThreadMapCanvas(layout: ThreadMapCanvasLayout) {
@@ -51,7 +51,7 @@ export function indexThreadMapCanvas(layout: ThreadMapCanvasLayout) {
     const y2 = to.y
     const row = byY.get(from.y)!
     row.edges.push({ from, to, x1: from.x + from.width / 2, y1, x2: to.x + to.width / 2, y2,
-      bend: Math.max(24, (y2 - y1) * 0.5) })
+      bend: (y2 - y1) * 0.5 })
     row.edgeBottom = Math.max(row.edgeBottom, y2)
   }
   return { nodesById, order, rows }

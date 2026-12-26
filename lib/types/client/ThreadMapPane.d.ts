@@ -14,6 +14,7 @@ export interface ThreadMapPaneInjected {
     readonly restoreBranch: (sessionId: SessionId) => Promise<void>;
     readonly ExportAction?: ComponentType<{
         sessionId: SessionId;
+        children?: ReactNode;
     }> | undefined;
 }
 export type ThreadMapPaneProps = PropsRuntime<'sidebar.right.pane.tab'> & PropsLocale<'threadMap'> & ThreadMapPaneInjected;
